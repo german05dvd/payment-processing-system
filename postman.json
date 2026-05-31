@@ -1,0 +1,96 @@
+{
+
+
+  "info": {
+    "_postman_id": "payment_system_001",
+    "name": "Payment System",
+    "description": "API test collection for payment processing system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+
+  "variable":[
+    { "key": "base_url", "value": "http://localhost:3000"},
+    { "key": "python_url", "value": "http://localhost:5000"},
+    { "key": "user_id", "value":1 },
+    { "key": "card_id", "value":1 }],
+
+  "item": [
+    { "name": "1. Create User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {
+          "raw": "{{base_url}}/users",
+          "host": ["{{base_url}}"],
+          "path": ["users"]},
+
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_name\": \"German David\",\n  \"email\": \"gdavid.rojaslam@gmail.com\"\n}"
+        }}},
+
+
+    { "name": "2. Register Card",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {
+          "raw": "{{base_url}}/cards",
+          "host": ["{{base_url}}"],
+          "path": ["cards"]},
+
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"card_number\": \"4111111111111111\",\n  \"cardholder\": \"German Rojas\",\n  \"expires\": \"12/28\",\n  \"cvv\": \"1234\"\n}"
+        }}},
+
+
+    { "name": "3. Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {
+          "raw": "{{base_url}}/payments",
+          "host": ["{{base_url}}"],
+          "path": ["payments"]},
+
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"card_id\": {{card_id}},\n  \"amount\": 150.50,\n  \"currency\": \"USD\"\n}"
+        }}},
+
+
+    { "name": "4. Payment History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/users/{{user_id}}/payments?page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["users", "{{user_id}}", "payments"]  
+        }}},
+
+
+    { "name": "5. Python Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{python_url}}/health",
+          "host": ["{{python_url}}"],
+          "path": ["health"]  }}},
+
+    
+    { "name": "6. Node Healthcheck",
+      "request":{
+        "method":"GET",
+        "header":[],
+        "url":{
+          "raw":"{{base_url}}/health",
+          "host":"{{base_url}}",
+          "path":["health"]
+        }}}
+
+    ]
+
+
+}
